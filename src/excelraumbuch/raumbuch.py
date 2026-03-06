@@ -895,9 +895,9 @@ def extract_raumbuch(excel_path):
             url = info.get("url", "")
 
             if price is not None:
-                einzelpreis_str = f"{price:.2f}"
+                einzelpreis_str = f"{price:.2f} €".replace(".", ",")
                 gesamt = price * count
-                gesamtpreis_str = f"{gesamt:.2f}"
+                gesamtpreis_str = f"{gesamt:.2f} €".replace(".", ",")
                 gesamtsumme += gesamt
             else:
                 einzelpreis_str = ""
@@ -909,7 +909,7 @@ def extract_raumbuch(excel_path):
 
         # Gesamtsumme als letzte Zeile
         f.write(f"Gesamtsumme;;;;"
-                f"{gesamtsumme:.2f};;\n")
+                f"{gesamtsumme:.2f} €;;\n".replace(".", ","))
 
     print(f"✅ Produktliste erstellt: {csv_path} "
           f"({len(sorted_products)} Produkte)")
